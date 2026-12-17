@@ -38,7 +38,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the local address Vite prints, normally [localhost on port 5173](http://localhost:5173). Use Ctrl+K to find a task. Click a bookmark to keep a shortcut in this browser. Press Ctrl+C to stop the server.
+Open the local address Vite prints, normally [localhost on port 5173](http://localhost:5173). The left navigation groups all 48 workbook options, including report previews. On a narrow display choose **Open menu**. Use Ctrl+K to find a task. Click a bookmark to keep a shortcut in this browser. Press Ctrl+C to stop the server.
 
 ## Build and verify
 

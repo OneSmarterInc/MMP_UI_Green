@@ -19,13 +19,14 @@ import {
   Users,
   CalendarDays,
   Banknote,
-  FileCheck2,
-  CalendarRange,
+  History,
+  Calculator,
   Bookmark,
   Menu,
   X,
 } from "lucide-react";
-import { routes } from "./routes";
+import { route, routes } from "./routes";
+import { pensionOptions } from "./pensionOptions";
 import { IconButton, Dialog } from "./ui";
 import { Work } from "./Work";
 import { layoutFor } from "./pages";
@@ -37,19 +38,21 @@ import "./style.css";
 import "./details.css";
 import "./compact.css";
 import "./demo.css";
-const groups = [...new Set(routes.map((r) => r.group))];
 const icons = [
+  History,
+  FileChartColumn,
+  Calculator,
   Users,
   ReceiptText,
-  Banknote,
   Wallet,
-  FileChartColumn,
-  CalendarRange,
-  FileCheck2,
+  Banknote,
 ];
 function App() {
   const { pathname, key } = useLocation(),
     active = routes.find((r) => r.path === pathname);
+  const activeGroup = pensionOptions.find((group) =>
+    group.options.some(([, id]) => id === active?.id),
+  )?.title;
   const [open, toggle] = useState(""),
     [drawer, slide] = useState(false),
     [collapsed, fold] = useState(false);
@@ -65,10 +68,10 @@ function App() {
   useEffect(() => {
     close();
     slide(false);
-    toggle(active?.group || "");
+    toggle(activeGroup || "");
     window.scrollTo(0, 0);
     document.title = (active?.title || "Overview") + " | MMP";
-  }, [pathname, active]);
+  }, [pathname, active, activeGroup]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") slide(false);
@@ -118,43 +121,40 @@ function App() {
             onClick={() => slide(false)}
           />
         </div>
-        <nav>
+        <nav aria-label="Pension screens">
           <Link to="/" className={!active ? "current" : ""}>
             <House />
             Overview
           </Link>
-          {groups.map((g, i) => {
-            const I = icons[i];
+          <div className="caption">Pension operations</div>
+          {pensionOptions.map(({ title, options }, i) => {
+            const Icon = icons[i];
             return (
-              <div key={g}>
-                {(i === 0 || i === 5) && (
-                  <div className="caption">
-                    {i === 0 ? "Pension operations" : "Tax & year-end"}
-                  </div>
-                )}
+              <div key={title}>
                 <button
-                  className={active?.group === g ? "current" : ""}
-                  aria-expanded={open === g}
-                  onClick={() => toggle(open === g ? "" : g)}
+                  className={activeGroup === title ? "current" : ""}
+                  aria-expanded={open === title}
+                  onClick={() => toggle(open === title ? "" : title)}
                 >
-                  <I />
-                  {g}
+                  <Icon />
+                  {title}
                   <ChevronRight className="caret" />
                 </button>
-                {open === g && (
+                {open === title && (
                   <div className="sub">
-                    {routes
-                      .filter((r) => r.group === g && !r.report)
-                      .map((r) => (
+                    {options.map(([, id]) => {
+                      const screen = route(id);
+                      return (
                         <Link
-                          key={r.id}
-                          to={r.path}
-                          aria-current={r === active ? "page" : undefined}
+                          key={id}
+                          to={screen.path}
+                          aria-current={id === active?.id ? "page" : undefined}
                           onClick={() => slide(false)}
                         >
-                          {r.title}
+                          {screen.title}
                         </Link>
-                      ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -186,7 +186,7 @@ function App() {
             {active && (
               <>
                 <ChevronRight size={15} />
-                <span>{active.group}</span>
+                <span>{activeGroup}</span>
                 <ChevronRight size={15} />
                 <b>{active.title}</b>
               </>

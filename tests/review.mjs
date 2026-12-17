@@ -86,7 +86,7 @@ try {
     }
     await page.setViewportSize({ width: 390, height: 820 });
     await click("Open menu");
-    await click("Benefits & history");
+    await click("Adjudication");
     await page.getByRole("link", { name: "Pension Adjudication 40B" }).click();
     await page
       .getByRole("heading", { name: "Pension Adjudication 40B" })
