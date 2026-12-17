@@ -1,0 +1,83 @@
+.demoButton,
+.sampleContext {
+  border-radius: 7px;
+  font-weight: 650;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 7px 11px;
+}
+.demoButton {
+  color: #815006;
+  background: #fff4cf;
+  flex: none;
+}
+.demoButton svg {
+  margin-right: 5px;
+}
+.demoButton:hover {
+  background: #ffeaa4;
+}
+.sampleContext {
+  background: var(--tint);
+  color: var(--green);
+  margin-left: auto;
+}
+.eventList {
+  padding-left: 18px;
+  max-height: 38vh;
+  overflow: auto;
+}
+.eventList li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reportTable {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.reportTable .line {
+  flex-wrap: wrap;
+}
+dialog:has(.reportTable),
+dialog:has(table) {
+  width: min(940px, 94vw);
+}
+.panel:has(.scroll) .scroll {
+  min-width: 0;
+}
+.panel .scroll table.wages td,
+.panel .scroll table.wages th {
+  padding: 5px;
+}
+.pageTitle {
+  flex-wrap: wrap;
+}
+@media (max-width: 740px) {
+  .sampleContext {
+    margin: 0;
+    white-space: normal;
+  }
+  .demoButton span {
+    display: none;
+  }
+  .demoButton {
+    padding: 6px;
+  }
+  .find {
+    white-space: normal;
+    padding: 0 5px;
+    gap: 3px;
+  }
+  .crumb {
+    display: none;
+  }
+  .pageTitle h1 {
+    flex: 1;
+    min-width: 68%;
+  }
+  .reportTable .line {
+    align-items: start;
+  }
+}

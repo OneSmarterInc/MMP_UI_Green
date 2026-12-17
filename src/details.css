@@ -1,0 +1,44 @@
+.wages td,
+.wages th {
+  padding: 5px;
+}
+.wages label {
+  font-size: 0;
+  gap: 0;
+}
+.wages input {
+  height: 35px;
+}
+.menuRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  font-weight: 600;
+}
+.menuRow .btn {
+  min-height: 32px;
+  padding: 4px 13px;
+  color: var(--green);
+}
+.menuRow:last-child {
+  padding-bottom: 0;
+}
+.menuRow a:hover {
+  text-decoration: underline;
+}
+.panel:has(.menuRow) h2 {
+  padding-bottom: 15px;
+}
+.panel .related {
+  margin: 0;
+}
+.fields + .fields {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.field:has(input:focus) {
+  color: var(--green);
+}

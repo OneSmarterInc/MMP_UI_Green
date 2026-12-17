@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.test-output/
+analysis/
+SCREEN_IMPLEMENTATION_TRACKER.md
+.env
+.env.*
+.vercel/
+*.log
